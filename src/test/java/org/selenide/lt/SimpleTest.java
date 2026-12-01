@@ -2,10 +2,8 @@ package org.selenide.lt;
 
 import org.junit.jupiter.api.Test;
 
-import static com.codeborne.selenide.CollectionCondition.size;
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.CollectionCondition.sizeLessThan;
-import static com.codeborne.selenide.Selectors.byTagAndText;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
@@ -15,17 +13,18 @@ public class SimpleTest {
   @Test
   void search() {
     open("https://selenide.org");
-    $(".main-menu-pages").find(byText("Users")).click();
-    $$("#selenide-users .user:not(.hidden)").shouldHave(size(1));
+    $(".footer").find(byText("Who uses Selenide")).click();
 
-    $$("#user-tags .tag").shouldHave(sizeGreaterThan(8));
-    $("#user-tags").find(byTagAndText("a", "all")).click();
-    $$("#selenide-users .user:not(.hidden)").shouldHave(sizeGreaterThan(80));
+    $$("#user-tags [data-tag]").shouldHave(sizeGreaterThan(8));
+    $$("#selenide-users .user-card:not([hidden])").shouldHave(sizeGreaterThan(100));
 
-    $("#user-tags").find(byTagAndText("a", "ukraine")).click();
-    $$("#selenide-users .user:not(.hidden)").shouldHave(sizeLessThan(80));
+    $("#user-tags [data-tag=ukraine]").click();
+    $$("#selenide-users .user-card:not([hidden])").shouldHave(sizeGreaterThan(10), sizeLessThan(80));
 
-    $("#user-tags").find(byTagAndText("a", "healthcare")).click();
-    $$("#selenide-users .user:not(.hidden)").shouldHave(sizeLessThan(20));
+    $("#user-tags [data-tag=healthcare]").click();
+    $$("#selenide-users .user-card:not([hidden])").shouldHave(sizeLessThan(20));
+
+    $("#user-tags [data-tag=all]").click();
+    $$("#selenide-users .user-card:not([hidden])").shouldHave(sizeGreaterThan(100));
   }
 }
